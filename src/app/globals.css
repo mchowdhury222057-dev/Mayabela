@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --color-forest: #1e3a2f;
+  --color-forest-soft: #2c4d40;
+  --color-tealeaf: #13261f;
+  --color-ivory: #f8f4ec;
+  --color-parchment: #efe8da;
+  --color-parchment-deep: #e5dbc7;
+  --color-earth: #5c4033;
+  --color-gold: #c89b3c;
+  --color-gold-soft: #e2c68b;
+  --color-ink: #1f2a24;
+  --color-rust: #9a3b26;
+  --color-line: rgb(92 64 51 / 0.18);
+
+  --ease-poetic: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-kenburns: kenburns 22s var(--ease-poetic) both;
+  --animate-scrollcue: scrollcue 2.6s ease-in-out infinite;
+
+  @keyframes kenburns {
+    from { transform: scale(1.12); }
+    to { transform: scale(1.02); }
+  }
+  @keyframes scrollcue {
+    0% { transform: scaleY(0); transform-origin: top; }
+    45% { transform: scaleY(1); transform-origin: top; }
+    55% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-heading);
+  --font-body: var(--font-hind), "Hind Siliguri", system-ui, sans-serif;
+  --font-accent: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-hind), system-ui, sans-serif;
+}
+
+/* Language-aware typographic rhythm: Bengali needs taller lines for matras
+   and conjuncts; English headings switch to Cormorant and sit a touch larger. */
+:root {
+  --font-heading: var(--font-noto-serif-bengali), var(--font-cormorant), serif;
+  --heading-scale: 1;
+  --lh-heading: 1.38;
+  --lh-body: 1.85;
+  --ls-heading: 0;
+  --ls-eyebrow: 0.06em;
+  --header-h: 4.5rem;
+}
+
+html[lang="en"] {
+  --font-heading: var(--font-cormorant), Georgia, serif;
+  --heading-scale: 1.12;
+  --lh-heading: 1.08;
+  --lh-body: 1.7;
+  --ls-heading: -0.01em;
+  --ls-eyebrow: 0.24em;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Very subtle paper grain over the whole page. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.055;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(200 155 60 / 0.3);
+    color: var(--color-tealeaf);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  input,
+  textarea {
+    font: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility container-page {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility display-hero {
+  font-family: var(--font-heading);
+  font-size: calc(clamp(2.35rem, 6.4vw, 5.5rem) * var(--heading-scale));
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  font-weight: 500;
+}
+
+@utility display-section {
+  font-family: var(--font-heading);
+  font-size: calc(clamp(2rem, 4.4vw, 3.6rem) * var(--heading-scale));
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  font-weight: 500;
+}
+
+@utility display-card {
+  font-family: var(--font-heading);
+  font-size: calc(clamp(1.3rem, 1.8vw, 1.55rem) * var(--heading-scale));
+  line-height: var(--lh-heading);
+  font-weight: 500;
+}
+
+@utility eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@utility latin-caps {
+  font-family: var(--font-hind), system-ui, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@utility accent-italic {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+@utility hairline {
+  border-color: var(--color-line);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
